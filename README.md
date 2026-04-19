@@ -1,3 +1,19 @@
+# Crazy AE2 Addons - Circuit Configuration
+
+This is probably not the mod you're looking for!  See below for Crazy AE2 Addons proper.
+
+This is a pure fork of Oktawia's mod.  It does only two things
+- It re-implements a deleted commit which removed the Circuit Configuration capability
+- It disables the see-through capability of immersive portals. 
+
+WHY THE CIRCUIT STUFF?
+- To provide per-pattern circuit configuration capabilities again until someone does it "correctly" (I'm not a real modder).  Pattern Buffers are (mostly) great for Multiblock situations but a) restrictive on number of patterns, and b) force players to use the multiblocks rather than a "scaling group" of single-block machines if they desire.
+
+WHY THE IMMERSIVE PORTALS STUFF?
+- Because I can't find a dependency they used (again, I'm not a real modder) and because I don't need that capability myself.
+
+Everything below this is the original README at time of forking, preserved.
+
 # Crazy AE2 Addons
 
 [![CurseForge](https://img.shields.io/badge/CurseForge-Download-orange?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/crazy-ae2-addons)
