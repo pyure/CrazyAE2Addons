@@ -24,6 +24,7 @@ public class CrazyPatternMultiplierMenu extends AEBaseMenu {
     public static String ACTION_MODIFY_PATTERNS = "actionModifyPatterns";
     public static String CLEAR = "clearPatterns";
     public static String CHANGE_IGNORE_NBT = "changeIgnoreNBT";
+    public static String CIRCUIT = "circuitAction";
     public static String LIMIT = "limitAction";
     public CrazyPatternMultiplierHost host;
 
@@ -51,6 +52,7 @@ public class CrazyPatternMultiplierMenu extends AEBaseMenu {
         registerClientAction(ACTION_MODIFY_PATTERNS, Double.class, this::modifyPatterns);
         registerClientAction(CLEAR, this::clearPatterns);
         registerClientAction(CHANGE_IGNORE_NBT, this::changeNBT);
+        registerClientAction(CIRCUIT, Integer.class, this::setCircuit);
         registerClientAction(LIMIT, Integer.class, this::setLimit);
     }
 
@@ -114,6 +116,10 @@ public class CrazyPatternMultiplierMenu extends AEBaseMenu {
 
         var originalTag = stack.getTag();
         var ignoreNbtTag = originalTag != null && originalTag.contains("ignorenbt") ? originalTag.get("ignorenbt").copy() : null;
+        var circuitTag = originalTag != null && originalTag.contains("circuit") ? originalTag.get("circuit").copy() : null;
+        var customModelDataTag = originalTag != null && originalTag.contains("CustomModelData")
+                ? originalTag.get("CustomModelData").copy()
+                : null;
 
         var detail = pattern.decode(stack, level, false);
         if (!(detail instanceof AEProcessingPattern process))
@@ -186,6 +192,12 @@ public class CrazyPatternMultiplierMenu extends AEBaseMenu {
         if (ignoreNbtTag != null) {
             modifiedStack.getOrCreateTag().put("ignorenbt", ignoreNbtTag);
         }
+        if (circuitTag != null) {
+            modifiedStack.getOrCreateTag().put("circuit", circuitTag);
+        }
+        if (customModelDataTag != null) {
+            modifiedStack.getOrCreateTag().put("CustomModelData", customModelDataTag);
+        }
 
         return modifiedStack;
     }
@@ -200,6 +212,25 @@ public class CrazyPatternMultiplierMenu extends AEBaseMenu {
                 if (!host.inv.getStackInSlot(i).isEmpty()){
                     this.host.inv.setItemDirect(i, is.copyWithCount(1));
                 }
+            }
+        }
+    }
+
+    public void setCircuit(Integer circuit) {
+        if (isClientSide()) {
+            sendClientAction(CIRCUIT, circuit);
+        } else {
+            for (int i = 0; i < host.inv.size(); i++) {
+                ItemStack item = host.inv.getStackInSlot(i);
+                CompoundTag tag = item.getOrCreateTag();
+                if (circuit == -1) {
+                    tag.remove("circuit");
+                    tag.remove("CustomModelData");
+                } else {
+                    tag.putInt("circuit", circuit);
+                    tag.putInt("CustomModelData", circuit);
+                }
+                item.setTag(tag);
             }
         }
     }
